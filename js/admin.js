@@ -128,7 +128,7 @@ function renderItem(app, sameName) {
     app.status === "rejected" && app.reject_reason
       ? el("div", { class: "muted small", text: `반려 사유: ${app.reject_reason}` }) : null,
     app.reviewed_at
-      ? el("div", { class: "muted small", text: `처리 ${formatDate(app.reviewed_at)} · ${app.reviewed_by ? "임원" : "AI 자동"}` })
+      ? el("div", { class: "muted small", text: `처리 ${formatDate(app.reviewed_at)} · ${app.reviewed_by ? "임원" : "자동 판독"}` })
       : null,
     renderAiBox(app));
 
@@ -153,18 +153,18 @@ function renderItem(app, sameName) {
   return item;
 }
 
-// AI 판독 결과 표시
+// 자동 판독 결과 표시
 function renderAiBox(app) {
   if (!app.ai_checked_at) {
     return app.status === "pending"
-      ? el("div", { class: "ai-box muted", text: "AI 판독 전이거나 판독 중이에요." })
+      ? el("div", { class: "ai-box muted", text: "자동 판독 전이거나 판독 중이에요." })
       : null;
   }
   const ex = app.ai_extracted ?? {};
   const box = el("div", { class: "ai-box" },
-    el("span", { class: `badge ${app.ai_passed ? "ai-pass" : "ai-fail"}`, text: app.ai_passed ? "AI 통과" : "AI 확인 필요" }),
+    el("span", { class: `badge ${app.ai_passed ? "ai-pass" : "ai-fail"}`, text: app.ai_passed ? "판독 통과" : "임원 확인 필요" }),
     " ",
-    el("span", { class: "muted", text: `AI가 읽은 내용: ${ex.university ?? "?"} · ${ex.department ?? "?"} · ${ex.applicant_name ?? "?"}` }));
+    el("span", { class: "muted", text: `${ex.engine === "ocr" ? "OCR" : "이전 자동 판독"} 결과: ${ex.university ?? "?"} · ${ex.department ?? "?"} · ${ex.applicant_name ?? "?"}` }));
   if (app.ai_reasons?.length) {
     box.append(el("ul", { class: "ai-reasons" }, app.ai_reasons.map((r) => el("li", { text: r }))));
   }

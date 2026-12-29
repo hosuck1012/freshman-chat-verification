@@ -29,12 +29,12 @@ create table if not exists public.applications (
   created_at    timestamptz not null default now(),
   reviewed_at   timestamptz,
   reviewed_by   uuid references auth.users(id) on delete set null,
-  -- AI 판독 결과
+  -- 자동 판독 결과
   ai_checked_at timestamptz,                -- 판독 시작 시각 (null 이면 아직 안 함)
-  ai_attempts   int not null default 0,     -- AI 판독 횟수 (재신청 포함)
+  ai_attempts   int not null default 0,     -- 자동 판독 횟수 (재신청 포함)
   ai_passed     boolean,                    -- 모든 조건 통과 여부
   ai_reasons    text[],                     -- 통과 못 한 이유 (임원 화면에 표시)
-  ai_extracted  jsonb                       -- AI 가 읽은 학교/학과/이름
+  ai_extracted  jsonb                       -- 판독한 학교/학과/이름
 );
 
 -- 이미 예전 버전 schema.sql 을 실행했다면 컬럼만 추가
@@ -58,7 +58,7 @@ create table if not exists public.settings (
   chat_link  text,     -- 오픈채팅 링크
   chat_code  text,     -- 오픈채팅 참여코드
   is_open    boolean not null default true,
-  auto_approve boolean not null default true,  -- AI 통과 시 자동 승인
+  auto_approve boolean not null default true,  -- 자동 판독 통과 시 자동 승인
   updated_at timestamptz not null default now()
 );
 alter table public.settings add column if not exists auto_approve boolean not null default true;
@@ -167,7 +167,7 @@ begin
            created_at = now(), reviewed_at = null, reviewed_by = null,
            ai_checked_at = null, ai_passed = null, ai_reasons = null, ai_extracted = null,
            file_hash = null
-           -- ai_attempts 는 유지: AI 에게 여러 번 반려되면 임원 검토로 넘기기 위해
+           -- 재신청 전후의 판독 횟수를 유지
      where id = v_existing.id;
   else
     insert into public.applications (name, phone, file_path, lookup_code, consent_at)

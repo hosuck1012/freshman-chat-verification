@@ -9,9 +9,9 @@ export const CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_WkX5oOvi9GTfTW4A9u8KxQ_CZwyFHQ_",
 
   // 화면에 표시될 이름
-  DEPT_NAME: "AI로봇학과",
-  COUNCIL_NAME: "AI로봇학과 학생회",
-  // ※ AI 가 확인할 학과명은 여기가 아니라 서버 함수 Secrets 의 TARGET_DEPARTMENTS 에서 정합니다.
+  DEPT_NAME: "콘텐츠소프트웨어학과",
+  COUNCIL_NAME: "콘텐츠소프트웨어학과 학생회",
+  // ※ OCR 판독에서 확인할 학과명은 여기가 아니라 서버 함수 Secrets 의 TARGET_DEPARTMENTS 에서 정합니다.
 
   // 개인정보 보관 기한 (동의 문구에 표시됨)
   RETENTION_UNTIL: "2027년 3월 31일",
