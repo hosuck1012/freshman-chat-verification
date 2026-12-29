@@ -45,7 +45,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 #apply{position:relative;z-index:2;padding:22vh max(5vw,16px) 0;color:var(--navy)}
 .join{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
 .side{position:sticky;top:110px}
-.side .logo{height:40px;margin-bottom:28px}
+.side .logo{height:clamp(48px,6vw,64px);margin-bottom:28px}
 .side h2{margin:0 0 16px;font-size:clamp(32px,4vw,50px);line-height:1.18}
 .side p{margin:0 0 24px;color:var(--muted)}
 .tabs{display:flex;gap:8px}
@@ -93,6 +93,16 @@ details ul{margin:6px 0;padding-left:18px}
 .card.wait .note{color:#c6d1e4}
 footer{margin:72px calc(-1 * max(5vw,16px)) 0;padding:28px max(5vw,16px);background:var(--navy);color:#fff;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 footer b{color:var(--sky);font-weight:700}
+.letter{max-width:1120px;margin:96px auto 0}
+.letter>h2{margin:0 0 24px;font-size:clamp(28px,3.4vw,40px);line-height:1.2}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.notes article{background:#fff;border-radius:20px;padding:clamp(24px,3.4vw,40px);box-shadow:0 8px 40px rgba(11,28,58,.08);display:flex;flex-direction:column}
+.notes article:last-child{background:var(--navy);color:#fff;--mc:var(--sky)}
+.notes p{margin:0 0 14px;font-size:clamp(16px,1.3vw,18px);line-height:1.75}
+.notes blockquote{margin:0 0 20px;font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.35;color:var(--blue)}
+.notes article:last-child blockquote{color:var(--sky)}
+.notes blockquote small{display:block;margin-top:4px;font-size:16px;font-weight:500;color:inherit;opacity:.8}
+.notes cite{margin-top:auto;padding-top:12px;font-style:normal;font-weight:700}
 
 /* WebGL을 못 쓰는 기기: 색면과 글만으로도 읽히게 */
 .nogl #gl{display:none}
@@ -226,6 +236,26 @@ footer b{color:var(--sky);font-weight:700}
         </div>
       </div>
     </div>
+
+    <section class="letter" aria-labelledby="letter-title">
+      <h2 id="letter-title">27학번 신입생 여러분께</h2>
+      <div class="notes">
+        <article>
+          <span class="m">commit -m "welcome"</span>
+          <p>정말 수고 많으셨습니다.</p>
+          <p>이곳 콘텐츠소프트웨어학과에서 여러분을 만나게 되어 기쁩니다.<br>새로운 시작을 진심으로 환영하며, 앞으로도 끊임없이 배우고 성장하시기를 바랍니다.</p>
+          <p>우리 학생회도 학과와 학우의 발전을 위해 노력하겠습니다.</p>
+          <cite>제10대 콘텐츠소프트웨어학과 회장 김예은</cite>
+        </article>
+        <article>
+          <span class="m">commit -m "花香百里 人香萬里"</span>
+          <blockquote>화향백리, 인향만리<small>花香百里 人香萬里</small></blockquote>
+          <p>꽃의 향기는 백리를 가고, 사람의 향기는 만리를 간다는 뜻입니다.</p>
+          <p>여러분 개개인의 다양한 꽃내음이 비로소 우리학과에 안착하여 향기로운 인품과 인연을 맺어가는 기회가 되길 바랍니다.</p>
+          <cite>제10대 콘텐츠소프트웨어학과 부회장 최호석</cite>
+        </article>
+      </div>
+    </section>
     <footer><span>세종대학교 콘텐츠소프트웨어학과 학생회 <b>COMMIT</b></span><span>문의: <span data-contact>학생회</span></span></footer>
   </section>
 </main>
