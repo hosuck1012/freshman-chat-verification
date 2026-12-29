@@ -57,6 +57,25 @@ $("#login-form").addEventListener("submit", async (e) => {
   await enter(data.session);
 });
 
+$("#reset-btn").addEventListener("click", async () => {
+  const email = $("#email").value.trim();
+  const msg = $("#reset-msg");
+  msg.classList.remove("hidden");
+  if (!email) {
+    msg.textContent = "위 이메일 칸에 임원 이메일을 먼저 적어 주세요.";
+    return;
+  }
+  const btn = $("#reset-btn");
+  btn.disabled = true;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + location.pathname,
+  });
+  btn.disabled = false;
+  msg.textContent = error
+    ? "메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요."
+    : "비밀번호 설정 메일을 보냈어요. 메일의 링크를 열면 이 화면에서 새 비밀번호를 정할 수 있어요.";
+});
+
 function showPasswordForm() {
   $("#login-form").classList.add("hidden");
   $("#dashboard").classList.add("hidden");
