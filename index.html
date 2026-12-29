@@ -123,6 +123,17 @@ footer b{color:var(--sky);font-weight:700}
 </style>
 </head>
 <body>
+<script>
+// 들어올 때는 항상 맨 위에서 시작한다 (예전 스크롤 위치나 #apply 주소를 따라가지 않음)
+{
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash && location.hash !== "#status") history.replaceState(null, "", location.pathname + location.search);
+  const top = () => { if (location.hash !== "#status") window.scrollTo(0, 0); };
+  top();
+  addEventListener("load", top);
+  addEventListener("pageshow", e => { if (e.persisted) top(); });
+}
+</script>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="bar">
