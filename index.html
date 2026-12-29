@@ -42,7 +42,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .dim p{color:var(--muted)}
 .hint{display:block;margin-top:18px;font-size:15px;color:var(--muted)}
 
-#apply{position:relative;z-index:2;padding:22vh max(5vw,16px) 0;color:var(--navy)}
+#apply{position:relative;z-index:2;padding:clamp(72px,12vh,128px) max(5vw,16px) 0;scroll-margin-top:0;color:var(--navy)}
 .join{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
 .side{position:sticky;top:110px}
 .side .logo{height:clamp(48px,6vw,64px);margin-bottom:28px}
@@ -93,7 +93,8 @@ details ul{margin:6px 0;padding-left:18px}
 .card.wait .note{color:#c6d1e4}
 footer{margin:72px calc(-1 * max(5vw,16px)) 0;padding:28px max(5vw,16px);background:var(--navy);color:#fff;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 footer b{color:var(--sky);font-weight:700}
-.letter{max-width:1120px;margin:96px auto 0}
+.letter{position:relative;z-index:2;padding:22vh max(5vw,16px) 0;color:var(--navy)}
+.letter .wrap{max-width:1120px;margin:auto}
 .letter>h2{margin:0 0 24px;font-size:clamp(28px,3.4vw,40px);line-height:1.2}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .notes article{background:#fff;border-radius:20px;padding:clamp(24px,3.4vw,40px);box-shadow:0 8px 40px rgba(11,28,58,.08);display:flex;flex-direction:column}
@@ -128,10 +129,11 @@ footer b{color:var(--sky);font-weight:700}
 {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash && location.hash !== "#status") history.replaceState(null, "", location.pathname + location.search);
-  const top = () => { if (location.hash !== "#status") window.scrollTo(0, 0); };
+  let moved = false;
+  for (const t of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(t, () => { moved = true; }, { capture: true, passive: true, once: true });
+  const top = () => { if (!moved && location.hash !== "#status") window.scrollTo({ top: 0, behavior: "instant" }); };
   top();
   addEventListener("load", top);
-  addEventListener("pageshow", e => { if (e.persisted) top(); });
 }
 </script>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -174,6 +176,28 @@ footer b{color:var(--sky);font-weight:700}
     <p>합격증을 올리면 자동으로 확인하고, 인증이 끝나면 입장 링크를 보여 드려요.</p>
   </div></div></section>
 
+  <section class="letter" id="letter" aria-labelledby="letter-title">
+    <div class="wrap">
+      <h2 id="letter-title">27학번 신입생 여러분께</h2>
+      <div class="notes">
+        <article>
+          <span class="m">commit -m "welcome"</span>
+          <p>정말 수고 많으셨습니다.</p>
+          <p>이곳 콘텐츠소프트웨어학과에서 여러분을 만나게 되어 기쁩니다.<br>새로운 시작을 진심으로 환영하며, 앞으로도 끊임없이 배우고 성장하시기를 바랍니다.</p>
+          <p>우리 학생회도 학과와 학우의 발전을 위해 노력하겠습니다.</p>
+          <cite>제10대 콘텐츠소프트웨어학과 회장 김예은</cite>
+        </article>
+        <article>
+          <span class="m">commit -m "花香百里 人香萬里"</span>
+          <blockquote>화향백리, 인향만리<small>花香百里 人香萬里</small></blockquote>
+          <p>꽃의 향기는 백리를 가고, 사람의 향기는 만리를 간다는 뜻입니다.</p>
+          <p>여러분 개개인의 다양한 꽃내음이 비로소 우리학과에 안착하여 향기로운 인품과 인연을 맺어가는 기회가 되길 바랍니다.</p>
+          <cite>제10대 콘텐츠소프트웨어학과 부회장 최호석</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="apply">
     <div class="join">
       <div class="side">
@@ -206,7 +230,7 @@ footer b{color:var(--sky);font-weight:700}
             <details open><summary>개인정보 수집·이용 안내 (필수)</summary><ul>
               <li><b>수집 항목</b>: 이름, 휴대폰 번호, 합격증 사본, 중복 확인용 사진 식별값(사진으로 되돌릴 수 없는 값)</li>
               <li><b>목적</b>: 과 단톡방 입장 대상(신입생) 확인</li>
-              <li><b>자동 판독</b>: 합격증 사본을 Google Gemini API(무료 등급)로 보내 학교·학년도·합격 문구·모집단위·성명을 읽어요. 무료 등급에서는 Google이 보낸 데이터를 서비스 개선에 사용할 수 있어요. 확인이 어려우면 담당 임원이 원본을 검토해요.</li>
+              <li><b>자동 판독</b>: 합격증 사본을 Google Gemini API로 보내 학교·학년도·합격 문구·모집단위·성명을 읽어요. 이 과정에서 Google이 보낸 데이터를 서비스 개선에 사용할 수 있어요. 확인이 어려우면 담당 임원이 원본을 검토해요.</li>
               <li><b>합격증 사본</b>: 판독 또는 임원 확인이 끝나면 즉시 삭제</li>
               <li><b>이름·휴대폰 번호·사진 식별값·판독 결과</b>: <span data-retention>기한</span>까지 보관 후 파기</li>
               <li><b>열람자</b>: <span data-council>학생회</span> 인증 담당 임원</li>
@@ -248,25 +272,6 @@ footer b{color:var(--sky);font-weight:700}
       </div>
     </div>
 
-    <section class="letter" aria-labelledby="letter-title">
-      <h2 id="letter-title">27학번 신입생 여러분께</h2>
-      <div class="notes">
-        <article>
-          <span class="m">commit -m "welcome"</span>
-          <p>정말 수고 많으셨습니다.</p>
-          <p>이곳 콘텐츠소프트웨어학과에서 여러분을 만나게 되어 기쁩니다.<br>새로운 시작을 진심으로 환영하며, 앞으로도 끊임없이 배우고 성장하시기를 바랍니다.</p>
-          <p>우리 학생회도 학과와 학우의 발전을 위해 노력하겠습니다.</p>
-          <cite>제10대 콘텐츠소프트웨어학과 회장 김예은</cite>
-        </article>
-        <article>
-          <span class="m">commit -m "花香百里 人香萬里"</span>
-          <blockquote>화향백리, 인향만리<small>花香百里 人香萬里</small></blockquote>
-          <p>꽃의 향기는 백리를 가고, 사람의 향기는 만리를 간다는 뜻입니다.</p>
-          <p>여러분 개개인의 다양한 꽃내음이 비로소 우리학과에 안착하여 향기로운 인품과 인연을 맺어가는 기회가 되길 바랍니다.</p>
-          <cite>제10대 콘텐츠소프트웨어학과 부회장 최호석</cite>
-        </article>
-      </div>
-    </section>
     <footer><span>세종대학교 콘텐츠소프트웨어학과 학생회 <b>COMMIT</b></span><span>문의: <span data-contact>학생회</span></span></footer>
   </section>
 </main>
@@ -676,7 +681,7 @@ void loadAvailability();
   const start = () => {
     const small = Math.min(innerWidth, innerHeight) < 600;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(38, 1, 1, 400);
     cam.position.z = 90;
@@ -694,7 +699,7 @@ void loadAvailability();
       q.addScaledVector(v, .1); P.setXYZ(i, q.x, q.y, q.z);
     }
 
-    const N = small ? 2000 : 3000;
+    const N = small ? 1500 : 3000;
     const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: .55 }), N);
     mesh.frustumCulled = false;
     const group = new THREE.Group(); group.add(mesh); scene.add(group);
@@ -739,12 +744,14 @@ void loadAvailability();
     mesh.instanceColor = new THREE.InstancedBufferAttribute(colors, 3);
     const M = mesh.instanceMatrix.array;
 
-    const secs = [...document.querySelectorAll('.scene'), document.getElementById('apply')];
+    const secs = [...document.querySelectorAll('.scene'), document.getElementById('letter')];
     const copies = secs.slice(0, 5).map(s => s.querySelector('.copy'));
-    let tops = [], vh = 1, wide = true, fit = 1;
+    let tops = [], vh = 1, wide = true, fit = 1, lastW = 0, lastH = 0;
     const resize = () => {
       vh = innerHeight;
       const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w === lastW && h === lastH && tops.length) { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); return; }
+      lastW = w; lastH = h;
       renderer.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       wide = w > 760;
@@ -757,6 +764,8 @@ void loadAvailability();
     const ease = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
     const mix = (a, b, t) => a + (b - a) * t;
     let cur = -1, mx = 0, my = 0, tx = 0, ty = 0, last = 0;
+    let lastFg = '', settled = false, frozen = 0;
+    const shown = [];
     const bg = new THREE.Color(), qt = new THREE.Quaternion(), eu = new THREE.Euler();
 
     // 스크롤 위치 → 장면 번호 + 진행도 (예: 1.4)
@@ -774,7 +783,7 @@ void loadAvailability();
       bg.lerpColors(A.bg, B.bg, ease(clamp((t - .3) / .4)));
       scene.background = bg;
       const fg = t < .5 ? A.fg : B.fg;
-      root.style.setProperty('--fg', fg); root.style.setProperty('--gc', fg === INK ? '#fff' : INK);
+      if (fg !== lastFg) { lastFg = fg; root.style.setProperty('--fg', fg); root.style.setProperty('--gc', fg === INK ? '#fff' : INK); }
 
       const clock = calm ? 0 : time / 1000;
       const side = k => k === 5 ? 0 : wide ? (k % 2 ? -1 : 1) : 0;
@@ -813,9 +822,13 @@ void loadAvailability();
         const inn = k === 0 ? 1 : k === i ? 1 : k === i + 1 ? clamp((t - .72) / .28) : 0;
         const out = k < i ? 1 : k === i ? clamp(t / .28) : 0;
         const op = inn * (1 - out);
+        const tf = calm || !op ? 'none' : `translate3d(0,${((1 - inn) * 60 - out * 60).toFixed(1)}px,${(out * 160 - (1 - inn) * 200).toFixed(1)}px) rotateX(${(out * 24 - (1 - inn) * 24).toFixed(2)}deg)`;
+        const key = op.toFixed(3) + tf;
+        if (shown[k] === key) return;
+        shown[k] = key;
         el.style.opacity = op;
         el.style.visibility = op ? 'visible' : 'hidden';
-        el.style.transform = calm ? 'none' : `translate3d(0,${(1 - inn) * 60 - out * 60}px,${out * 160 - (1 - inn) * 200}px) rotateX(${out * 24 - (1 - inn) * 24}deg)`;
+        el.style.transform = tf;
       });
       renderer.render(scene, cam);
     };
@@ -828,8 +841,11 @@ void loadAvailability();
       cur = cur < 0 || still.matches ? goal : mix(cur, goal, 1 - Math.exp(-dt * 9));
       if (Math.abs(goal - cur) < .0004) cur = goal;
       mx += (tx - mx) * .06; my += (ty - my) * .06;
-      if (still.matches && before === cur && !dirty) return;
-      dirty = false; draw(time);
+      const rest = cur === goal && goal >= 5;  // 편지·신청 영역: 다 흩어진 뒤에는 멈춰 있는 그림
+      if ((still.matches || rest) && before === cur && !dirty && settled) return;
+      settled = rest || still.matches;
+      if (!rest) frozen = time;
+      dirty = false; draw(frozen);
     };
     let dirty = true;
     const bar = document.querySelector('.bar');
