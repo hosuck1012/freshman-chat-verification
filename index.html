@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>신입생 단톡방 인증 신청</title>
+  <style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1c1f24;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --primary: #c8102e;        /* 세종대 레드 계열, 원하는 색으로 바꾸세요 */
+  --primary-ink: #ffffff;
+  --success: #0f8a5f;
+  --success-bg: #e8f6ef;
+  --danger: #c0392b;
+  --danger-bg: #fdecea;
+  --notice-bg: #fff7e0;
+  --radius: 14px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --card: #1c1f24;
+    --text: #eceef1;
+    --muted: #9aa1ab;
+    --line: #2d3138;
+    --success-bg: #12322a;
+    --danger-bg: #3a1c1a;
+    --notice-bg: #3a3218;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+.container.wide { max-width: 960px; }
+
+.page-header { margin-bottom: 16px; }
+.page-header h1 { margin: 2px 0 8px; font-size: 1.6rem; }
+.eyebrow { margin: 0; color: var(--primary); font-weight: 700; font-size: 0.85rem; }
+.lead { margin: 0 0 16px; color: var(--muted); }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row.end { justify-content: flex-end; }
+
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1; text-align: center; padding: 10px; border-radius: 10px;
+  text-decoration: none; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+  font-weight: 600;
+}
+.tab.active { color: var(--primary-ink); background: var(--primary); border-color: var(--primary); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+.card.success { background: var(--success-bg); border-color: transparent; }
+.card.danger { background: var(--danger-bg); border-color: transparent; }
+.card.notice { background: var(--notice-bg); border-color: transparent; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field > span { font-weight: 600; font-size: 0.95rem; }
+.field small, .muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+input[type="text"], input[type="tel"], input[type="email"], input[type="password"],
+input[type="url"], input[type="search"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.file-drop {
+  display: block; padding: 18px; text-align: center; cursor: pointer;
+  border: 2px dashed var(--line); border-radius: 12px; color: var(--muted);
+}
+.file-drop input { display: none; }
+.file-drop:hover { border-color: var(--primary); color: var(--text); }
+.preview { max-width: 100%; max-height: 260px; border-radius: 10px; object-fit: contain; margin-top: 6px; }
+
+.consent-box {
+  background: var(--bg); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.9rem;
+}
+.consent-box summary { font-weight: 600; cursor: pointer; }
+.consent-box ul { margin: 8px 0 0; padding-left: 18px; }
+
+.check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; cursor: pointer; }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--primary); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 18px; font-size: 1rem; font-weight: 700;
+  border-radius: 10px; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+}
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn.primary { background: var(--primary); color: var(--primary-ink); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.approve { background: var(--success); color: #fff; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+form > .btn.primary, .card > .btn.primary, .btn.full { width: 100%; margin-top: 4px; }
+
+.spinner {
+  width: 36px; height: 36px; margin: 8px auto 0;
+  border: 4px solid var(--line); border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error { color: var(--danger); font-weight: 600; margin: 0 0 12px; }
+.hidden { display: none !important; }
+
+.code-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 2rem; font-weight: 800; letter-spacing: 0.3em; text-align: center;
+  background: var(--card); border-radius: 12px; padding: 14px; margin: 12px 0 16px;
+  user-select: all;
+}
+[hidden] { display: none !important; }
+.file-drop { position: relative; overflow-wrap: anywhere; }
+.file-drop input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-drop:focus-within { outline: 2px solid var(--primary); }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow" data-council>학생회</p>
+      <h1>신입생 단톡방 인증</h1>
+      <p class="lead" id="apply-lead">
+        <span data-dept>학과</span> 합격을 축하해요! 합격증을 올리면 AI가 바로 확인해서
+        과 단톡방 입장 방법을 알려 드려요.
+      </p>
+      <p id="status-lead" class="lead" hidden>신청할 때 입력한 휴대폰 번호와 조회 코드 6자리를 넣어 주세요.</p>
+      <nav class="tabs" aria-label="인증 메뉴">
+        <a class="tab active" href="#apply">인증 신청</a>
+        <a class="tab" href="#status">결과 조회</a>
+      </nav>
+    </header>
+
+    <div id="apply-view">
+    <section id="closed-notice" class="card notice hidden">
+      지금은 신청 기간이 아니에요. 공지를 확인해 주세요.
+    </section>
+
+    <form id="apply-form" class="card" novalidate>
+      <label class="field">
+        <span>이름</span>
+        <input id="name" type="text" autocomplete="name" maxlength="20" placeholder="합격증에 적힌 이름" required />
+      </label>
+
+      <label class="field">
+        <span>휴대폰 번호</span>
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+        <small>결과를 조회할 때 이 번호가 필요해요.</small>
+      </label>
+
+      <div class="field">
+        <span>합격증 캡처</span>
+        <label class="file-drop" for="file">
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+          <span id="file-label">사진 또는 PDF 선택 (5MB 이하)</span>
+        </label>
+        <img id="preview" class="preview hidden" alt="선택한 합격증 미리보기" />
+        <small>
+          학교, <span data-dept>학과</span>, 이름이 또렷하게 보이게 찍어 주세요. AI가 자동으로 확인해요.
+          수험번호·생년월일은 가려도 괜찮아요. 신분증은 올리지 마세요.
+        </small>
+      </div>
+
+      <details class="consent-box" open>
+        <summary>개인정보 수집·이용 안내 (필수)</summary>
+        <ul>
+          <li><b>수집 항목</b>: 이름, 휴대폰 번호, 합격증 사본, 중복 확인용 사진 식별값(사진으로 되돌릴 수 없는 값)</li>
+          <li><b>목적</b>: 과 단톡방 입장 대상(신입생) 확인</li>
+          <li><b>자동 판독</b>: 합격증 이미지는 학교·학과·이름 확인을 위해 AI 서비스(Anthropic, 미국)로 전송되어 판독돼요</li>
+          <li><b>합격증 사본</b>: 판독 또는 임원 확인이 끝나면 즉시 삭제</li>
+          <li><b>이름·휴대폰 번호·사진 식별값</b>: <span data-retention>기한</span>까지 보관 후 파기</li>
+          <li><b>열람자</b>: <span data-council>학생회</span> 인증 담당 임원</li>
+          <li>동의하지 않을 수 있지만, 이 경우 온라인 인증 대신 <span data-contact>학생회</span>로 문의해 주세요.</li>
+        </ul>
+      </details>
+
+      <label class="check">
+        <input id="consent" type="checkbox" required />
+        <span>위 내용을 읽었고 개인정보 수집·이용에 동의합니다.</span>
+      </label>
+
+      <p id="form-error" class="error hidden" role="alert"></p>
+
+      <button id="submit-btn" class="btn primary" type="submit">인증 신청하기</button>
+    </form>
+
+    <section id="checking" class="card notice hidden" aria-live="polite">
+      <h2>AI가 합격증을 확인하고 있어요 🔍</h2>
+      <p>결과가 나오면 여기에 표시돼요. 아래 조회 코드로 나중에 다시 확인할 수도 있어요.</p>
+      <div class="spinner" aria-hidden="true"></div>
+    </section>
+
+    <section id="done" class="hidden" aria-live="polite">
+      <div id="result"></div>
+      <div class="card">
+        <p>결과를 다시 볼 때 필요한 <b>조회 코드</b>예요. 꼭 캡처해 두세요.</p>
+        <div id="lookup-code" class="code-display"></div>
+        <a class="btn ghost full" href="#status">결과 조회 페이지로</a>
+      </div>
+    </section>
+
+    </div>
+    <div id="status-view" hidden>
+    <form id="status-form" class="card" novalidate>
+      <label class="field">
+        <span>휴대폰 번호</span>
+        <input id="status-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+      </label>
+      <label class="field">
+        <span>조회 코드 (6자리)</span>
+        <input id="code" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="예: K7P2QX" required />
+      </label>
+      <p id="status-error" class="error hidden" role="alert"></p>
+      <button id="check-btn" class="btn primary" type="submit">결과 확인</button>
+    </form>
+
+    <section id="status-result" aria-live="polite" class="hidden"></section>
+
+    </div>
+    <footer class="footer">문의: <span data-contact>학생회</span></footer>
+  </main>
+
+  <script>
+"use strict";
+
+const CONFIG = {
+  SUPABASE_URL: "https://ottprtodvhkutfmbnvvq.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_WkX5oOvi9GTfTW4A9u8KxQ_CZwyFHQ_",
+
+  // 화면에 표시될 이름
+  DEPT_NAME: "AI로봇학과",
+  COUNCIL_NAME: "AI로봇학과 학생회",
+  // ※ AI 가 확인할 학과명은 여기가 아니라 서버 함수 Secrets 의 TARGET_DEPARTMENTS 에서 정합니다.
+
+  // 개인정보 보관 기한 (동의 문구에 표시됨)
+  RETENTION_UNTIL: "2027년 3월 31일",
+
+  // 문의처 (동의 문구와 안내에 표시됨)
+  CONTACT: "학생회 인스타그램 DM",
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+
+// 사용자 입력은 항상 textContent 로 넣어서 XSS 를 막습니다.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value !== undefined && value !== null && value !== false) node.setAttribute(key, value);
+  }
+  for (const child of children.flat()) {
+    if (child == null) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function onlyDigits(value) {
+  return String(value ?? "").replace(/\D/g, "");
+}
+
+function formatPhone(value) {
+  const d = onlyDigits(value);
+  if (d.length === 11) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+  return d;
+}
+
+function isValidPhone(value) {
+  return /^01[0-9]{8,9}$/.test(onlyDigits(value));
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString("ko-KR", {
+    month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+}
+
+// 서버에서 온 에러 코드를 한국어 안내로 바꿉니다.
+const ERROR_MESSAGES = {
+  CLOSED: "지금은 신청 기간이 아닙니다.",
+  NO_CONSENT: "개인정보 수집·이용에 동의해 주세요.",
+  BAD_NAME: "이름을 2~20자로 입력해 주세요.",
+  BAD_PHONE: "휴대폰 번호를 정확히 입력해 주세요.",
+  BAD_GENDER: "성별을 선택해 주세요.",
+  BAD_FILE: "합격증 파일이 제대로 올라가지 않았습니다. 다시 시도해 주세요.",
+  DUPLICATE: "이미 신청된 번호입니다. '결과 조회'에서 확인해 주세요.",
+};
+
+function friendlyError(error) {
+  const msg = error?.message ?? String(error);
+  for (const [code, text] of Object.entries(ERROR_MESSAGES)) {
+    if (msg.includes(code)) return text;
+  }
+  if (/network|fetch/i.test(msg)) return "인터넷 연결을 확인하고 다시 시도해 주세요.";
+  return "문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+}
+
+function fillCommonText() {
+  document.querySelectorAll("[data-council]").forEach((n) => (n.textContent = CONFIG.COUNCIL_NAME));
+  document.querySelectorAll("[data-dept]").forEach((n) => (n.textContent = CONFIG.DEPT_NAME));
+  document.querySelectorAll("[data-retention]").forEach((n) => (n.textContent = CONFIG.RETENTION_UNTIL));
+  document.querySelectorAll("[data-contact]").forEach((n) => (n.textContent = CONFIG.CONTACT));
+}
+
+// 신청 결과 카드 (신청 직후 화면과 결과 조회 화면에서 같이 씀)
+function renderResult(container, data) {
+  container.replaceChildren();
+
+  if (!data?.found) {
+    container.append(el("div", { class: "card notice" },
+      el("p", { text: "일치하는 신청을 찾지 못했어요. 번호와 코드를 다시 확인해 주세요." })));
+    return;
+  }
+
+  if (data.status === "pending") {
+    container.append(el("div", { class: "card notice" },
+      el("h2", { text: "학생회가 직접 확인하고 있어요 ⏳" }),
+      el("p", { text: `${data.name}님의 합격증을 임원이 확인한 뒤 알려 드릴게요. 나중에 결과 조회에서 다시 확인해 주세요.` })));
+    return;
+  }
+
+  if (data.status === "rejected") {
+    container.append(el("div", { class: "card danger" },
+      el("h2", { text: "다시 확인이 필요해요" }),
+      el("p", { text: `사유: ${data.reject_reason || "합격증을 확인할 수 없음"}` }),
+      el("p", { text: "학교·학과·이름이 잘 보이게 다시 찍어서, 같은 번호로 다시 신청해 주세요." }),
+      el("a", { class: "btn primary full", href: "#reapply", text: "다시 신청하기" })));
+    return;
+  }
+
+  if (data.status !== "approved") {
+    container.append(el("p", { class: "card notice", text: "결과를 확인하지 못했어요. 잠시 후 다시 조회해 주세요." }));
+    return;
+  }
+  const card = el("div", { class: "card success" },
+    el("h2", { text: `${data.name}님, 인증 완료! 🎉` }),
+    el("p", { text: `${CONFIG.DEPT_NAME} 단톡방에 들어와 주세요.` }));
+
+  if (data.chat_link && /^https:\/\//.test(data.chat_link)) {
+    card.append(el("a", {
+      class: "btn primary full", href: data.chat_link, target: "_blank", rel: "noopener noreferrer",
+      text: "단톡방 입장하기",
+    }));
+  }
+  if (data.chat_code) {
+    card.append(
+      el("p", { class: "muted", text: "참여코드" }),
+      el("div", { class: "code-display", text: data.chat_code }),
+    );
+  }
+  if (!data.chat_link && !data.chat_code) {
+    card.append(el("p", { text: "단톡방 정보가 곧 등록될 예정이에요. 잠시 후 결과 조회에서 다시 확인해 주세요." }));
+  }
+  card.append(el("p", { class: "muted small", text: "참여코드는 다른 사람에게 공유하지 말아 주세요." }));
+  container.append(card);
+}
+
+
+const form = $("#apply-form");
+const lookupForm = $("#status-form");
+const fileInput = $("#file");
+const preview = $("#preview");
+const submit = $("#submit-btn");
+const check = $("#check-btn");
+const fileTypes = new Map([
+  ["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"], ["application/pdf", "pdf"]
+]);
+let previewUrl = "";
+let uploadedFile = null;
+let uploadedPath = "";
+let receipt = "";
+let closed = false;
+let sending = false;
+let receiptVersion = 0;
+
+async function request(endpoint, body, contentType = "application/json", timeout = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const headers = { apikey: CONFIG.SUPABASE_ANON_KEY, "Content-Type": contentType };
+    if (CONFIG.SUPABASE_ANON_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + CONFIG.SUPABASE_ANON_KEY;
+    const response = await fetch(CONFIG.SUPABASE_URL + endpoint, {
+      method: "POST", headers, signal: controller.signal,
+      body: contentType === "application/json" ? JSON.stringify(body) : body
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || data.error || "요청 실패");
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("network timeout");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const rpc = (name, args = {}) => request("/rest/v1/rpc/" + name, args);
+function message(selector, text) {
+  const box = $(selector);
+  box.textContent = text;
+  box.classList.toggle("hidden", !text);
+}
+function fileError(file) {
+  if (!file) return "합격증 파일을 선택해 주세요.";
+  if (!fileTypes.has(file.type)) return "JPG, PNG, WEBP 또는 PDF 파일을 선택해 주세요.";
+  if (!file.size) return "빈 파일이에요. 합격증을 다시 선택해 주세요.";
+  if (file.size > 5 * 1024 * 1024) return "5MB 이하의 파일을 선택해 주세요.";
+  return "";
+}
+function updatePreview() {
+  const file = fileInput.files[0];
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = "";
+  preview.removeAttribute("src");
+  preview.classList.add("hidden");
+  $("#file-label").textContent = file ? file.name : "사진 또는 PDF 선택 (5MB 이하)";
+  const error = file ? fileError(file) : "";
+  message("#form-error", error);
+  if (file && !error && file.type.startsWith("image/")) {
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    preview.classList.remove("hidden");
+  }
+}
+fileInput.addEventListener("change", () => {
+  uploadedFile = null;
+  updatePreview();
+});
+function updateFormVisibility() {
+  $("#closed-notice").classList.toggle("hidden", !closed || Boolean(receipt));
+  form.classList.toggle("hidden", closed || Boolean(receipt));
+}
+function updateRoute() {
+  if (location.hash === "#reapply") {
+    if (!sending) {
+      receiptVersion++;
+      receipt = "";
+      uploadedFile = null;
+      form.reset();
+      updatePreview();
+      $("#done").classList.add("hidden");
+      $("#checking").classList.add("hidden");
+      updateFormVisibility();
+    }
+    location.replace("#apply");
+    return;
+  }
+  const statusView = location.hash === "#status";
+  $("#apply-view").hidden = statusView;
+  $("#status-view").hidden = !statusView;
+  $("h1").textContent = statusView ? "인증 결과 조회" : "신입생 단톡방 인증";
+  document.title = $("h1").textContent;
+  $("#apply-lead").hidden = statusView;
+  $("#status-lead").hidden = !statusView;
+  for (const link of document.querySelectorAll(".tab")) {
+    const active = link.hash === (statusView ? "#status" : "#apply");
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+async function loadAvailability() {
+  try {
+    closed = (await rpc("is_accepting")) === false;
+    updateFormVisibility();
+  } catch {
+    // The submit handler checks availability again before uploading.
+  }
+}
+async function loadReceiptResult(phone, code, version) {
+  try {
+    await request("/functions/v1/verify-certificate", { phone, code }, "application/json", 60000);
+  } catch {
+    // The application already exists. Its current status can still be retrieved.
+  }
+  if (version !== receiptVersion) return;
+  try {
+    const result = await rpc("check_status", { p_phone: phone, p_code: code });
+    if (!result?.found) throw new Error("status unavailable");
+    if (version === receiptVersion) renderResult($("#result"), result);
+  } catch {
+    if (version === receiptVersion) $("#result").replaceChildren(el("p", {
+      class: "card notice", text: "신청이 접수됐어요. 지금은 결과를 불러올 수 없으니 아래 조회 코드로 다시 확인해 주세요."
+    }));
+  } finally {
+    if (version === receiptVersion) $("#checking").classList.add("hidden");
+  }
+}
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending || receipt || closed) return;
+  const name = $("#name").value.trim();
+  const phone = onlyDigits($("#phone").value);
+  const file = fileInput.files[0];
+  const problems = [
+    ["#name", (name.length < 2 || name.length > 20) && "이름을 2~20자로 입력해 주세요."],
+    ["#phone", !isValidPhone(phone) && "휴대폰 번호를 정확히 입력해 주세요."],
+    ["#file", fileError(file)],
+    ["#consent", !$("#consent").checked && "개인정보 수집·이용에 동의해 주세요."]
+  ];
+  const problem = problems.find(([, error]) => error);
+  message("#form-error", problem ? problem[1] : "");
+  if (problem) { $(problem[0]).focus(); return; }
+  sending = true;
+  for (const control of form.elements) control.disabled = true;
+  submit.textContent = "신청 중…";
+  let submitting = false;
+  try {
+    const accepting = await rpc("is_accepting");
+    if (accepting === false) { closed = true; updateFormVisibility(); return; }
+    if (accepting !== true) throw new Error("network");
+    if (uploadedFile !== file) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      const uuid = [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join("-");
+      const path = uuid + "." + fileTypes.get(file.type);
+      await request("/storage/v1/object/certificates/" + path, file, file.type, 60000);
+      uploadedPath = path;
+      uploadedFile = file;
+    }
+    submitting = true;
+    const code = await rpc("submit_application", { p_name: name, p_phone: phone, p_file_path: uploadedPath, p_consent: true });
+    if (!/^[A-Z0-9]{6}$/.test(String(code))) throw new Error("invalid receipt");
+    receipt = code;
+    $("#lookup-code").textContent = code;
+    $("#status-phone").value = formatPhone(phone);
+    $("#code").value = code;
+    $("#result").replaceChildren();
+    $("#checking").classList.remove("hidden");
+    $("#done").classList.remove("hidden");
+    updateFormVisibility();
+    window.scrollTo(0, 0);
+    void loadReceiptResult(phone, code, ++receiptVersion);
+  } catch (error) {
+    if (error.message.includes("CLOSED")) { closed = true; updateFormVisibility(); }
+    else if (submitting && /network|fetch|invalid receipt/i.test(error.message))
+      message("#form-error", "접수 여부를 확인하지 못했어요. 조회 코드를 받지 못했다면 " + CONFIG.CONTACT + "으로 문의해 주세요.");
+    else message("#form-error", friendlyError(error));
+  } finally {
+    sending = false;
+    for (const control of form.elements) control.disabled = false;
+    submit.textContent = "인증 신청하기";
+  }
+});
+for (const input of document.querySelectorAll('input[type="tel"]')) {
+  input.addEventListener("input", () => { input.value = formatPhone(onlyDigits(input.value).slice(0,11)); });
+}
+$("#code").addEventListener("input", event => {
+  event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+});
+lookupForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (check.disabled) return;
+  const phone = onlyDigits($("#status-phone").value);
+  const code = $("#code").value.trim();
+  const result = $("#status-result");
+  result.replaceChildren();
+  result.classList.add("hidden");
+  const problem = !isValidPhone(phone) ? "휴대폰 번호를 정확히 입력해 주세요." :
+    !/^[A-Z0-9]{6}$/.test(code) ? "조회 코드 6자리를 입력해 주세요." : "";
+  message("#status-error", problem);
+  if (problem) return;
+  for (const control of lookupForm.elements) control.disabled = true;
+  check.textContent = "확인 중…";
+  try {
+    renderResult(result, await rpc("check_status", { p_phone: phone, p_code: code }));
+    result.classList.remove("hidden");
+  } catch (error) { message("#status-error", friendlyError(error)); }
+  finally {
+    for (const control of lookupForm.elements) control.disabled = false;
+    check.textContent = "결과 확인";
+  }
+});
+fillCommonText();
+window.addEventListener("hashchange", updateRoute);
+updateRoute();
+void loadAvailability();
+
+</script>
+</body>
+</html>

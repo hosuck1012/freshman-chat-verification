@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>임원 관리 - 단톡방 입장</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container wide">
+    <header class="page-header row">
+      <div>
+        <p class="eyebrow" data-council>학생회</p>
+        <h1>단톡방 입장</h1>
+      </div>
+      <button id="logout-btn" class="btn ghost hidden" type="button">로그아웃</button>
+    </header>
+
+    <!-- 로그인 -->
+    <form id="login-form" class="card narrow hidden" novalidate>
+      <h2>임원 로그인</h2>
+      <label class="field">
+        <span>이메일</span>
+        <input id="email" type="email" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>비밀번호</span>
+        <input id="password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="error hidden" role="alert"></p>
+      <button id="login-btn" class="btn primary" type="submit">로그인</button>
+    </form>
+
+    <!-- 관리 화면 -->
+    <section id="dashboard" class="hidden">
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="stat-pending">0</span><span>검토 대기</span></div>
+        <div class="stat"><span class="stat-num" id="stat-approved">0</span><span>승인</span></div>
+        <div class="stat"><span class="stat-num" id="stat-rejected">0</span><span>반려</span></div>
+        <div class="stat"><span class="stat-num" id="stat-total">0</span><span>전체</span></div>
+      </div>
+
+      <details class="card settings">
+        <summary>단톡방 정보 · 신청 받기 설정</summary>
+        <form id="settings-form" novalidate>
+          <label class="field">
+            <span>오픈채팅 링크 (https://open.kakao.com/...)</span>
+            <input id="chat-link" type="url" placeholder="https://open.kakao.com/o/..." />
+          </label>
+          <label class="field">
+            <span>오픈채팅 참여코드</span>
+            <input id="chat-code" type="text" maxlength="20" />
+          </label>
+          <label class="check">
+            <input id="is-open" type="checkbox" />
+            <span>지금 신청 받기</span>
+          </label>
+          <label class="check">
+            <input id="auto-approve" type="checkbox" />
+            <span>AI가 통과시킨 신청은 자동 승인 <small class="muted">(끄면 AI 통과 건도 임원이 확인)</small></span>
+          </label>
+          <p id="settings-msg" class="muted hidden"></p>
+          <button class="btn primary" type="submit">저장</button>
+        </form>
+      </details>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist">
+          <button class="chip active" data-filter="pending" type="button">검토 대기</button>
+          <button class="chip" data-filter="approved" type="button">승인</button>
+          <button class="chip" data-filter="rejected" type="button">반려</button>
+          <button class="chip" data-filter="all" type="button">전체</button>
+        </div>
+        <input id="search" type="search" placeholder="이름 또는 번호 검색" />
+        <button id="refresh-btn" class="btn ghost" type="button">새로고침</button>
+      </div>
+
+      <p id="list-error" class="error hidden" role="alert"></p>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <!-- 합격증 보기 -->
+  <dialog id="viewer">
+    <div class="viewer-head">
+      <strong id="viewer-title"></strong>
+      <button id="viewer-close" class="btn ghost" type="button">닫기</button>
+    </div>
+    <div id="viewer-body"></div>
+  </dialog>
+
+  <!-- 반려 사유 -->
+  <dialog id="reject-dialog">
+    <form method="dialog" id="reject-form">
+      <h3>반려 사유</h3>
+      <label class="check"><input type="radio" name="reason" value="합격증을 알아볼 수 없음" checked /><span>합격증을 알아볼 수 없음</span></label>
+      <label class="check"><input type="radio" name="reason" value="이름이 일치하지 않음" /><span>이름이 일치하지 않음</span></label>
+      <label class="check"><input type="radio" name="reason" value="우리 학과 합격증이 아님" /><span>우리 학과 합격증이 아님</span></label>
+      <label class="check"><input type="radio" name="reason" value="합격증이 아닌 파일" /><span>합격증이 아닌 파일</span></label>
+      <label class="field">
+        <span>직접 입력 (선택)</span>
+        <input id="reject-custom" type="text" maxlength="60" />
+      </label>
+      <div class="row end">
+        <button value="cancel" class="btn ghost" type="submit">취소</button>
+        <button value="confirm" class="btn danger" type="submit">반려하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
