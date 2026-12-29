@@ -164,7 +164,7 @@ function renderAiBox(app) {
   const box = el("div", { class: "ai-box" },
     el("span", { class: `badge ${app.ai_passed ? "ai-pass" : "ai-fail"}`, text: app.ai_passed ? "판독 통과" : "임원 확인 필요" }),
     " ",
-    el("span", { class: "muted", text: `${ex.engine === "ocr" ? "OCR" : "이전 자동 판독"} 결과: ${ex.university ?? "?"} · ${ex.department ?? "?"} · ${ex.applicant_name ?? "?"}` }));
+    el("span", { class: "muted", text: `${ex.engine === "gemini" ? "Gemini" : ex.engine === "ocr" ? "OCR" : "이전 자동 판독"} 결과: ${ex.university ?? "?"} · ${ex.department ?? "?"} · ${ex.applicant_name ?? "?"}` }));
   if (app.ai_reasons?.length) {
     box.append(el("ul", { class: "ai-reasons" }, app.ai_reasons.map((r) => el("li", { text: r }))));
   }

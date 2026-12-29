@@ -254,3 +254,12 @@ drop policy if exists "certificates: admin can delete" on storage.objects;
 create policy "certificates: admin can delete" on storage.objects
   for delete to authenticated
   using (bucket_id = 'certificates' and public.is_admin());
+
+-- ---------------------------------------------------------------------
+-- 5. 테이블 권한 (2026-10-30 이후 새 Supabase 프로젝트는 테이블 권한이 자동으로 주어지지 않음)
+--    익명(anon) 은 테이블에 직접 접근할 수 없고, 위 RLS 가 임원만 허용합니다.
+-- ---------------------------------------------------------------------
+grant select on public.admins to authenticated;
+grant select, insert, update, delete on public.applications to authenticated;
+grant select, insert, update, delete on public.settings to authenticated;
+grant all on public.admins, public.applications, public.settings to service_role;
