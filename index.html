@@ -267,7 +267,7 @@ const CONFIG = {
   RETENTION_UNTIL: "2027년 3월 31일",
 
   // 문의처 (동의 문구와 안내에 표시됨)
-  CONTACT: "학생회 인스타그램 DM",
+  CONTACT: "콘텐츠소프트웨어학과 인스타그램 @sejong_csw",
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -570,7 +570,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     if (error.message.includes("CLOSED")) { closed = true; updateFormVisibility(); }
     else if (submitting && /network|fetch|invalid receipt/i.test(error.message))
-      message("#form-error", "접수 여부를 확인하지 못했어요. 조회 코드를 받지 못했다면 " + CONFIG.CONTACT + "으로 문의해 주세요.");
+      message("#form-error", "접수 여부를 확인하지 못했어요. 조회 코드를 받지 못했다면 " + CONFIG.CONTACT + " 로 문의해 주세요.");
     else message("#form-error", friendlyError(error));
   } finally {
     sending = false;

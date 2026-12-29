@@ -17,5 +17,5 @@ export const CONFIG = {
   RETENTION_UNTIL: "2027년 3월 31일",
 
   // 문의처 (동의 문구와 안내에 표시됨)
-  CONTACT: "학생회 인스타그램 DM",
+  CONTACT: "콘텐츠소프트웨어학과 인스타그램 @sejong_csw",
 };
