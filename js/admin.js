@@ -26,6 +26,7 @@ async function enter(session) {
   $("#login-form").classList.add("hidden");
   $("#dashboard").classList.remove("hidden");
   $("#logout-btn").classList.remove("hidden");
+  $("#change-password-btn").classList.remove("hidden");
   await Promise.all([loadApps(), loadSettings()]);
 }
 
@@ -33,6 +34,8 @@ function showLogin(message) {
   state.session = null;
   $("#dashboard").classList.add("hidden");
   $("#logout-btn").classList.add("hidden");
+  $("#change-password-btn").classList.add("hidden");
+  $("#password-form").classList.add("hidden");
   $("#login-form").classList.remove("hidden");
   const box = $("#login-error");
   if (message) {
@@ -74,6 +77,13 @@ $("#reset-btn").addEventListener("click", async () => {
   msg.textContent = error
     ? "메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요."
     : "비밀번호 설정 메일을 보냈어요. 메일의 링크를 열면 이 화면에서 새 비밀번호를 정할 수 있어요.";
+});
+
+$("#change-password-btn").addEventListener("click", () => showPasswordForm());
+
+// 재설정 메일 링크로 들어온 경우(라이브러리가 주소를 먼저 처리해도) 비밀번호 칸을 띄움
+supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") showPasswordForm();
 });
 
 function showPasswordForm() {

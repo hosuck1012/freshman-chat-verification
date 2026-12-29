@@ -234,3 +234,5 @@ input[type="number"], input[type="date"] {
   .grid-2 { grid-template-columns: 1fr; }
 }
 .pay-row > .muted { white-space: nowrap; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
