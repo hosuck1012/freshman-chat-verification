@@ -32,6 +32,18 @@
       <button id="login-btn" class="btn primary" type="submit">로그인</button>
     </form>
 
+    <!-- 초대·비밀번호 재설정 메일로 들어왔을 때 비밀번호 정하기 -->
+    <form id="password-form" class="card narrow hidden" novalidate>
+      <h2>비밀번호 정하기</h2>
+      <p class="muted small">초대 또는 재설정 메일로 들어왔어요. 앞으로 로그인할 비밀번호를 정해 주세요.</p>
+      <label class="field">
+        <span>새 비밀번호 (8자 이상)</span>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="8" required />
+      </label>
+      <p id="password-error" class="error hidden" role="alert"></p>
+      <button id="password-btn" class="btn primary" type="submit">저장하고 들어가기</button>
+    </form>
+
     <!-- 관리 화면 -->
     <section id="dashboard" class="hidden">
       <div class="stats">
@@ -109,6 +121,7 @@
     </form>
   </dialog>
 
+  <script>window.__authLinkType = new URLSearchParams(location.hash.slice(1)).get("type");</script>
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>

@@ -57,6 +57,37 @@ $("#login-form").addEventListener("submit", async (e) => {
   await enter(data.session);
 });
 
+function showPasswordForm() {
+  $("#login-form").classList.add("hidden");
+  $("#dashboard").classList.add("hidden");
+  $("#password-form").classList.remove("hidden");
+}
+
+$("#password-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const box = $("#password-error");
+  const password = $("#new-password").value;
+  if (password.length < 8) {
+    box.textContent = "비밀번호는 8자 이상으로 정해 주세요.";
+    box.classList.remove("hidden");
+    return;
+  }
+  const btn = $("#password-btn");
+  btn.disabled = true;
+  const { error } = await supabase.auth.updateUser({ password });
+  btn.disabled = false;
+  if (error) {
+    box.textContent = "비밀번호를 저장하지 못했어요. 메일 링크를 다시 열어 주세요.";
+    box.classList.remove("hidden");
+    return;
+  }
+  $("#new-password").value = "";
+  $("#password-form").classList.add("hidden");
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) await enter(session);
+  else showLogin();
+});
+
 $("#logout-btn").addEventListener("click", async () => {
   await supabase.auth.signOut();
   showLogin();
@@ -330,5 +361,7 @@ $("#settings-form").addEventListener("submit", async (e) => {
 // ---------------------------------------------------------------------
 
 const { data: { session } } = await supabase.auth.getSession();
-if (session) await enter(session);
+const linkType = window.__authLinkType;
+if (session && (linkType === "invite" || linkType === "recovery")) showPasswordForm();
+else if (session) await enter(session);
 else showLogin();
